@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magic-decoder"
+description = "Unwraps text that was encoded several times, without being told how"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hosam Dyab" }]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+magic-decoder = "magic_decoder.cli:main"
+
+[tool.setuptools]
+packages = ["magic_decoder"]
+
+[tool.setuptools.dynamic]
+version = { attr = "magic_decoder.__version__" }
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
